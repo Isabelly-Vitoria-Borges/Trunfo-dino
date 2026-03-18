@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>🦕 Trunfo Dino</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400;600;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet"/>
+<style>
+/* ═══════════════════════════════════════════════════
+   PALETTE & TOKENS
+═══════════════════════════════════════════════════ */
+:root {
+  --ink:      #001219;
+  --teal:     #005f73;
+  --cyan:     #0a9396;
+  --aqua:     #94d2bd;
+  --cream:    #e9d8a6;
+  --gold:     #ee9b00;
+  --caramel:  #ca6702;
+  --rust:     #bb3e03;
+  --iron:     #ae2012;
+  --red:      #9b2226;
+
+  --bg:       #000e13;
+  --surface:  #001a24;
+  --card-bg:  #002030;
+  --border:   rgba(148,210,189,0.12);
+  --text:     #e9d8a6;
+  --muted:    #5a7a80;
+  --r: 14px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Crimson Pro', Georgia, serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* ── ANIMATED BG ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 10% 0%,   rgba(10,147,150,.10) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 90% 100%,  rgba(238,155,0,.07)  0%, transparent 60%),
+    radial-gradient(ellipse 50% 60% at 50% 50%,   rgba(0,95,115,.08)   0%, transparent 70%);
+  animation: bgPulse 14s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes bgPulse {
+  0%   { opacity: 1; }
+  100% { opacity: .6; transform: scale(1.04); }
+}
+
+/* ── FOSSIL TEXTURE OVERLAY ── */
+body::after {
+  content: '';
+  position: fixed; inset: 0; z-index: 0;
+  opacity: .025;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='20' fill='none' stroke='%2394d2bd' stroke-width='.5'/%3E%3Ccircle cx='30' cy='30' r='12' fill='none' stroke='%2394d2bd' stroke-width='.3'/%3E%3Cline x1='10' y1='30' x2='50' y2='30' stroke='%2394d2bd' stroke-width='.2'/%3E%3Cline x1='30' y1='10' x2='30' y2='50' stroke='%2394d2bd' stroke-width='.2'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+/* ═══════════════════════════════════════════════════
+   HEADER
+═══════════════════════════════════════════════════ */
+header {
+  position: relative; z-index: 10;
+  text-align: center;
+  padding: 60px 20px 32px;
+  border-bottom: 1px solid var(--border);
+}
+
+.header-deco {
+  font-size: 11px; letter-spacing: .4em;
+  text-transform: uppercase;
+  color: var(--cyan); opacity: .7;
+  margin-bottom: 12px;
+}
+
+.site-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(36px, 7vw, 80px);
+  font-weight: 900;
+  line-height: .9;
+  background: linear-gradient(160deg, var(--cream) 0%, var(--gold) 40%, var(--caramel) 70%, var(--rust) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 40px rgba(238,155,0,.25));
+  animation: titleGlow 4s ease-in-out infinite alternate;
+}
+@keyframes titleGlow {
+  0%   { filter: drop-shadow(0 0 20px rgba(238,155,0,.2)); }
+  100% { filter: drop-shadow(0 0 50px rgba(238,155,0,.45)); }
+}
+
+.site-subtitle {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(12px, 2vw, 16px);
+  letter-spacing: .25em;
+  color: var(--aqua); opacity: .6;
+  margin-top: 10px;
+  text-transform: uppercase;
+}
+
+/* ═══════════════════════════════════════════════════
+   NAV
+═══════════════════════════════════════════════════ */
+nav {
+  position: relative; z-index: 10;
+  display: flex; justify-content: center; flex-wrap: wrap; gap: 8px;
+  padding: 24px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.tab {
+  cursor: pointer;
+  font-family: 'Cinzel', serif;
+  font-size: 11px; letter-spacing: .18em;
+  text-transform: uppercase;
+  padding: 9px 22px;
+  border-radius: 40px;
+  border: 1px solid var(--border);
+  background: rgba(0,95,115,.1);
+  color: var(--muted);
+  transition: all .25s ease;
+  user-select: none;
+}
+.tab:hover {
+  color: var(--cream);
+  border-color: rgba(148,210,189,.3);
+  background: rgba(0,95,115,.2);
+}
+.tab.active {
+  background: linear-gradient(135deg, var(--teal), var(--cyan));
+  border-color: var(--cyan);
+  color: var(--cream);
+  box-shadow: 0 0 20px rgba(10,147,150,.4), inset 0 1px 0 rgba(255,255,255,.1);
+}
+
+/* ═══════════════════════════════════════════════════
+   MAIN
+═══════════════════════════════════════════════════ */
+main {
+  position: relative; z-index: 5;
+  padding: 40px 28px 100px;
+  max-width: 1300px; margin: 0 auto;
+}
+
+.panel { display: none; }
+.panel.active {
+  display: block;
+  animation: fadeUp .4s cubic-bezier(.22,1,.36,1) both;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.section-eyebrow {
+  font-family: 'Cinzel', serif;
+  font-size: 10px; letter-spacing: .3em; text-transform: uppercase;
+  color: var(--cyan); opacity: .7;
+  margin-bottom: 8px;
+}
+.section-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(20px, 3vw, 32px);
+  color: var(--cream);
+  margin-bottom: 32px;
+  text-shadow: 0 0 30px rgba(233,216,166,.2);
+}
+
+/* ═══════════════════════════════════════════════════
+   BUTTONS
+═══════════════════════════════════════════════════ */
+.btn {
+  cursor: pointer; border: none; outline: none;
+  font-family: 'Cinzel', serif;
+  font-size: 11px; letter-spacing: .15em; text-transform: uppercase;
+  padding: 12px 28px; border-radius: 40px;
+  transition: all .22s ease;
+  position: relative; overflow: hidden;
+}
+.btn::before {
+  content: ''; position: absolute; inset: 0;
+  background: rgba(255,255,255,.08);
+  opacity: 0; transition: opacity .2s;
+}
+.btn:hover::before { opacity: 1; }
+.btn:active { transform: scale(.97); }
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--teal) 0%, var(--cyan) 100%);
+  color: var(--cream);
+  box-shadow: 0 4px 20px rgba(10,147,150,.35);
+}
+.btn-gold {
+  background: linear-gradient(135deg, var(--caramel) 0%, var(--gold) 100%);
+  color: var(--ink);
+  box-shadow: 0 4px 20px rgba(238,155,0,.35);
+}
+.btn-danger {
+  background: linear-gradient(135deg, var(--iron) 0%, var(--red) 100%);
+  color: var(--cream);
+  box-shadow: 0 4px 20px rgba(174,32,18,.35);
+}
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+.btn-rust {
+  background: linear-gradient(135deg, var(--rust) 0%, var(--caramel) 100%);
+  color: var(--cream);
+  box-shadow: 0 4px 20px rgba(187,62,3,.35);
+}
+
+/* ═══════════════════════════════════════════════════
+   ACTION BAR
+═══════════════════════════════════════════════════ */
+.action-bar {
+  display: flex; gap: 12px; align-items: center;
+  flex-wrap: wrap; margin-bottom: 36px;
+}
+.count-pill {
+  font-family: 'Cinzel', serif;
+  font-size: 10px; letter-spacing: .15em;
+  color: var(--aqua); opacity: .6;
+  padding: 6px 14px;
+  border: 1px solid rgba(148,210,189,.15);
+  border-radius: 40px;
+}
+
+/* ═══════════════════════════════════════════════════
+   DINO CARDS
+═══════════════════════════════════════════════════ */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.dino-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 0;
+  overflow: hidden;
+  position: relative;
+  transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s ease, border-color .3s;
+  animation: cardReveal .5s cubic-bezier(.22,1,.36,1) both;
+  cursor: pointer;
+}
+
+.dino-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  border-color: rgba(148,210,189,.3);
+  box-shadow: 0 24px 60px rgba(0,0,0,.6), 0 0 0 1px rgba(148,210,189,.1);
+}
+
+@keyframes cardReveal {
+  from { opacity: 0; transform: scale(.9) translateY(16px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* card header stripe */
+.card-header {
+  padding: 18px 20px 14px;
+  position: relative;
+  background: linear-gradient(135deg, rgba(0,95,115,.6), rgba(10,147,150,.2));
+  border-bottom: 1px solid var(--border);
+}
+.card-header::after {
+  content: '';
+  position: absolute; bottom: -1px; left: 0; right: 0; height: 1px;
+}
+
+.card-tipo {
+  font-family: 'Cinzel', serif;
+  font-size: 9px; letter-spacing: .25em; text-transform: uppercase;
+  color: var(--cyan); opacity: .8;
+  margin-bottom: 4px;
+}
+.card-name {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(16px, 2.5vw, 22px);
+  color: var(--cream);
+  line-height: 1.1;
+  text-shadow: 0 0 20px rgba(233,216,166,.3);
+}
+.card-id-badge {
+  position: absolute; top: 16px; right: 16px;
+  font-family: 'Cinzel', serif;
+  font-size: 9px; letter-spacing: .12em;
+  color: var(--muted);
+  border: 1px solid rgba(148,210,189,.15);
+  padding: 3px 8px; border-radius: 20px;
+}
+
+/* fossil emoji bg */
+.card-fossil-bg {
+  position: absolute; bottom: -8px; right: -4px;
+  font-size: 70px; opacity: .04;
+  transition: opacity .3s, transform .4s;
+  pointer-events: none;
+  line-height: 1;
+}
+.dino-card:hover .card-fossil-bg { opacity: .09; transform: scale(1.15) rotate(-5deg); }
+
+/* stats */
+.card-stats { padding: 16px 20px; }
+
+.stat-row {
+  display: flex; align-items: center;
+  justify-content: space-between;
+  padding: 5px 0;
+  border-bottom: 1px solid rgba(148,210,189,.05);
+}
+.stat-row:last-child { border-bottom: none; }
+
+.stat-name {
+  font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--muted);
+  display: flex; align-items: center; gap: 6px;
+}
+.stat-name span { font-size: 13px; }
+
+.stat-val {
+  font-family: 'Cinzel', serif;
+  font-size: 14px; font-weight: 600;
+  color: var(--cream);
+}
+
+/* stat bar */
+.stat-bar-wrap {
+  flex: 1; margin: 0 12px;
+  height: 3px; background: rgba(148,210,189,.08); border-radius: 2px;
+  overflow: hidden; max-width: 80px;
+}
+.stat-bar {
+  height: 100%; border-radius: 2px;
+  transition: width 1s cubic-bezier(.22,1,.36,1);
+}
+
+/* numero magico highlight */
+.magic-number-row {
+  margin-top: 12px;
+  background: linear-gradient(135deg, rgba(238,155,0,.12), rgba(202,103,2,.08));
+  border: 1px solid rgba(238,155,0,.2);
+  border-radius: 8px;
+  padding: 10px 14px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.magic-label {
+  font-family: 'Cinzel', serif;
+  font-size: 9px; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--gold); opacity: .8;
+}
+.magic-val {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 24px;
+  background: linear-gradient(90deg, var(--gold), var(--caramel));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  text-shadow: none;
+}
+
+/* fama */
+.fama-bar-wrap {
+  margin: 0 20px 4px;
+  display: flex; align-items: center; gap: 8px;
+}
+.fama-label {
+  font-family: 'Cinzel', serif;
+  font-size: 9px; letter-spacing: .15em; text-transform: uppercase;
+  color: var(--muted); white-space: nowrap;
+}
+.fama-bar-track {
+  flex: 1; height: 4px;
+  background: rgba(148,210,189,.08); border-radius: 2px; overflow: hidden;
+}
+.fama-bar-fill {
+  height: 100%; border-radius: 2px;
+  background: linear-gradient(90deg, var(--rust), var(--gold));
+  box-shadow: 0 0 6px rgba(238,155,0,.4);
+  transition: width 1.2s cubic-bezier(.22,1,.36,1);
+}
+.fama-val {
+  font-family: 'Cinzel', serif;
+  font-size: 11px; color: var(--gold); min-width: 20px;
+}
+
+/* card actions */
+.card-actions {
+  display: flex; gap: 0;
+  border-top: 1px solid var(--border);
+}
+.card-action-btn {
+  flex: 1; cursor: pointer; border: none; outline: none;
+  padding: 11px 0;
+  font-family: 'Cinzel', serif;
+  font-size: 10px; letter-spacing: .1em;
+  background: transparent; color: var(--muted);
+  transition: all .2s ease;
+  border-right: 1px solid var(--border);
+}
+.card-action-btn:last-child { border-right: none; }
+.card-action-btn:hover { background: rgba(148,210,189,.06); color: var(--cream); }
+.card-action-btn.edit:hover  { color: var(--cyan); }
+.card-action-btn.del:hover   { color: var(--iron); }
+
+/* ═══════════════════════════════════════════════════
+   GAME MODE
+═══════════════════════════════════════════════════ */
+.game-setup {
+  max-width: 480px; margin: 0 auto; text-align: center;
+}
+.game-setup-desc {
+  color: var(--muted); font-size: 16px; font-style: italic;
+  line-height: 1.6; margin-bottom: 32px;
+}
+.game-input-row {
+  display: flex; gap: 12px; justify-content: center; align-items: flex-end;
+  margin-bottom: 24px; flex-wrap: wrap;
+}
+
+/* game arena */
+.game-arena { display: none; }
+.game-arena.visible { display: block; animation: fadeUp .5s ease both; }
+
+.game-score-bar {
+  display: flex; justify-content: center; gap: 40px;
+  margin-bottom: 36px;
+}
+.score-player {
+  text-align: center;
+}
+.score-label {
+  font-family: 'Cinzel', serif;
+  font-size: 10px; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 4px;
+}
+.score-num {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 40px; line-height: 1;
+}
+.score-num.player { color: var(--cyan); text-shadow: 0 0 20px rgba(10,147,150,.5); }
+.score-num.cpu    { color: var(--rust); text-shadow: 0 0 20px rgba(187,62,3,.5); }
+.score-divider { color: var(--muted); font-family: 'Cinzel', serif; font-size: 28px; line-height: 1.4; }
+
+.battle-area {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 20px;
+  align-items: start; margin-bottom: 32px;
+}
+.battle-card-wrap { }
+.battle-card-label {
+  font-family: 'Cinzel', serif;
+  font-size: 10px; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 10px; text-align: center;
+}
+.battle-vs {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 28px; color: var(--gold);
+  text-align: center; padding-top: 60px;
+  text-shadow: 0 0 20px rgba(238,155,0,.4);
+  animation: vsPulse 1.5s ease-in-out infinite alternate;
+}
+@keyframes vsPulse {
+  0%   { transform: scale(1); opacity: .7; }
+  100% { transform: scale(1.1); opacity: 1; }
+}
+
+.choose-stat-section { text-align: center; margin-bottom: 28px; }
+.choose-stat-title {
+  font-family: 'Cinzel', serif;
+  font-size: 12px; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--aqua); margin-bottom: 16px;
+}
+.stat-buttons { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.stat-pick-btn {
+  cursor: pointer; border: 1px solid var(--border);
+  background: rgba(0,95,115,.15);
+  color: var(--cream);
+  font-family: 'Cinzel', serif;
+  font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+  padding: 9px 18px; border-radius: 8px;
+  transition: all .2s ease;
+}
+.stat-pick-btn:hover {
+  background: rgba(10,147,150,.25);
+  border-color: var(--cyan);
+  color: var(--cream);
+  box-shadow: 0 0 12px rgba(10,147,150,.3);
+}
+
+.battle-result {
+  text-align: center; padding: 24px;
+  border-radius: var(--r);
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 26px;
+  margin-bottom: 24px;
+  animation: resultPop .4s cubic-bezier(.34,1.56,.64,1) both;
+}
+@keyframes resultPop {
+  from { opacity: 0; transform: scale(.7); }
+  to   { opacity: 1; transform: scale(1); }
+}
+.battle-result.win  { background: rgba(10,147,150,.15); color: var(--cyan); border: 1px solid rgba(10,147,150,.3); }
+.battle-result.lose { background: rgba(174,32,18,.12);  color: var(--iron); border: 1px solid rgba(174,32,18,.25); }
+.battle-result.draw { background: rgba(238,155,0,.1);   color: var(--gold); border: 1px solid rgba(238,155,0,.2); }
+
+/* ═══════════════════════════════════════════════════
+   FORMS
+═══════════════════════════════════════════════════ */
+.form-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 32px; max-width: 680px;
+}
+.form-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+  margin-bottom: 28px;
+}
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field.full { grid-column: 1 / -1; }
+label {
+  font-family: 'Cinzel', serif;
+  font-size: 9px; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--muted);
+}
+input[type=text], input[type=number], select {
+  background: rgba(0,95,115,.15);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 11px 14px;
+  color: var(--cream);
+  font-family: 'Crimson Pro', serif;
+  font-size: 15px;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+  -webkit-appearance: none;
+}
+select option { background: var(--card-bg); }
+input:focus, select:focus {
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 3px rgba(10,147,150,.15);
+}
+input::placeholder { color: var(--muted); }
+
+/* inline form row */
+.inline-form {
+  display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+
+/* ═══════════════════════════════════════════════════
+   SINGLE / TOP
+═══════════════════════════════════════════════════ */
+.result-big-card {
+  max-width: 380px;
+  animation: fadeUp .35s ease both;
+}
+
+.top-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+.top-rank-badge {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 32px;
+  position: absolute; top: 12px; left: 14px;
+  opacity: .15;
+}
+
+/* ═══════════════════════════════════════════════════
+   EMPTY & LOADING
+═══════════════════════════════════════════════════ */
+.empty-state {
+  text-align: center; padding: 80px 20px; color: var(--muted);
+}
+.empty-icon {
+  font-size: 72px; opacity: .25; margin-bottom: 16px;
+  animation: float 4s ease-in-out infinite;
+}
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-14px); }
+}
+.empty-text { font-size: 16px; font-style: italic; }
+
+.spinner {
+  display: inline-block; width: 16px; height: 16px;
+  border: 2px solid rgba(148,210,189,.2);
+  border-top-color: var(--cyan);
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+  vertical-align: middle; margin-right: 8px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ═══════════════════════════════════════════════════
+   TOAST
+═══════════════════════════════════════════════════ */
+#toast {
+  position: fixed; bottom: 32px; left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  z-index: 9999;
+  padding: 12px 28px; border-radius: 40px;
+  font-family: 'Cinzel', serif;
+  font-size: 12px; letter-spacing: .1em; text-transform: uppercase;
+  opacity: 0; pointer-events: none; white-space: nowrap;
+  transition: transform .35s cubic-bezier(.22,1,.36,1), opacity .3s;
+}
+#toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+#toast.success { background: linear-gradient(135deg,var(--teal),var(--cyan)); color: var(--cream); box-shadow: 0 0 30px rgba(10,147,150,.5); }
+#toast.error   { background: linear-gradient(135deg,var(--iron),var(--red));  color: var(--cream); box-shadow: 0 0 30px rgba(174,32,18,.5); }
+#toast.info    { background: linear-gradient(135deg,var(--caramel),var(--gold)); color: var(--ink); box-shadow: 0 0 30px rgba(238,155,0,.5); }
+
+/* ═══════════════════════════════════════════════════
+   MODAL
+═══════════════════════════════════════════════════ */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 9000;
+  background: rgba(0,0,0,.75); backdrop-filter: blur(6px);
+  display: none; align-items: center; justify-content: center;
+  padding: 20px;
+}
+.modal-overlay.open { display: flex; animation: fadeIn .25s ease; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.modal {
+  background: var(--card-bg);
+  border: 1px solid rgba(148,210,189,.2);
+  border-radius: var(--r);
+  padding: 32px; max-width: 640px; width: 100%;
+  max-height: 90vh; overflow-y: auto;
+  animation: modalPop .3s cubic-bezier(.34,1.56,.64,1) both;
+}
+@keyframes modalPop {
+  from { transform: scale(.85); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+.modal-header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 24px;
+}
+.modal-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 20px; color: var(--cream);
+}
+.modal-close {
+  cursor: pointer; border: none; outline: none;
+  background: rgba(148,210,189,.08);
+  color: var(--muted);
+  width: 32px; height: 32px; border-radius: 50%;
+  font-size: 16px; display: flex; align-items: center; justify-content: center;
+  transition: all .2s;
+}
+.modal-close:hover { background: rgba(174,32,18,.2); color: var(--iron); }
+
+/* ═══════════════════════════════════════════════════
+   SCROLLBAR
+═══════════════════════════════════════════════════ */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(148,210,189,.15); border-radius: 3px; }
+
+/* ═══════════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════════ */
+@media (max-width: 640px) {
+  main { padding: 24px 16px 80px; }
+  .form-grid { grid-template-columns: 1fr; }
+  .battle-area { grid-template-columns: 1fr; }
+  .battle-vs { padding-top: 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════ HEADER ══════════════════ -->
+<header>
+  <div class="header-deco">Cretáceo · Jurássico · Triássico</div>
+  <div class="site-title">TRUNFO<br>DINO</div>
+  <div class="site-subtitle">O Jogo de Cartas dos Gigantes</div>
+</header>
+
+<!-- ══════════════════ NAV ══════════════════ -->
+<nav>
+  <div class="tab active"   data-tab="catalogo">🦕 Catálogo</div>
+  <div class="tab" data-tab="jogo">⚔️ Jogar</div>
+  <div class="tab" data-tab="top">🏆 Hall da Fama</div>
+  <div class="tab" data-tab="random">🎲 Aleatórios</div>
+  <div class="tab" data-tab="novo">➕ Novo Dino</div>
+  <div class="tab" data-tab="admin">🔧 Admin</div>
+</nav>
+
+<!-- ══════════════════ MAIN ══════════════════ -->
+<main>
+
+  <!-- ── CATÁLOGO ── -->
+  <section class="panel active" id="panel-catalogo">
+    <div class="section-eyebrow">Arquivo paleontológico</div>
+    <div class="section-title">Todos os Dinossauros</div>
+    <div class="action-bar">
+      <button class="btn btn-primary" onclick="fetchAll()">
+        <span class="spinner" id="sp-all" style="display:none"></span>
+        Carregar Coleção
+      </button>
+      <div class="count-pill" id="count-badge" style="display:none"></div>
+    </div>
+    <div id="catalog-container">
+      <div class="empty-state">
+        <div class="empty-icon">🦴</div>
+        <div class="empty-text">Clique para despertar os dinossauros…</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── JOGO ── -->
+  <section class="panel" id="panel-jogo">
+    <div class="section-eyebrow">Arena Cretácea</div>
+    <div class="section-title">Super Trunfo</div>
+
+    <div class="game-setup" id="game-setup">
+      <div class="game-setup-desc">
+        Você e a CPU recebem um dino aleatório cada rodada.<br>
+        Escolha um atributo — o maior vence!
+      </div>
+      <button class="btn btn-gold" onclick="startGame()" style="font-size:13px;padding:14px 40px">
+        ⚔️ Iniciar Batalha
+      </button>
+    </div>
+
+    <div class="game-arena" id="game-arena">
+      <div class="game-score-bar">
+        <div class="score-player">
+          <div class="score-label">Você</div>
+          <div class="score-num player" id="score-player">0</div>
+        </div>
+        <div class="score-divider">×</div>
+        <div class="score-player">
+          <div class="score-label">CPU</div>
+          <div class="score-num cpu" id="score-cpu">0</div>
+        </div>
+      </div>
+
+      <div id="battle-result-area"></div>
+
+      <div class="battle-area" id="battle-area">
+        <div class="battle-card-wrap">
+          <div class="battle-card-label">⚔️ Seu Dino</div>
+          <div id="player-card-slot"></div>
+        </div>
+        <div class="battle-vs">VS</div>
+        <div class="battle-card-wrap">
+          <div class="battle-card-label">🤖 CPU</div>
+          <div id="cpu-card-slot"></div>
+        </div>
+      </div>
+
+      <div class="choose-stat-section" id="choose-stat">
+        <div class="choose-stat-title">✨ Escolha o atributo para batalhar</div>
+        <div class="stat-buttons" id="stat-buttons"></div>
+      </div>
+
+      <div style="text-align:center;margin-top:16px">
+        <button class="btn btn-ghost" onclick="nextRound()" id="btn-next-round" style="display:none">
+          Próxima Rodada →
+        </button>
+        <button class="btn btn-danger" onclick="resetGame()" style="margin-left:12px">
+          🏳️ Encerrar
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TOP FAMA ── -->
+  <section class="panel" id="panel-top">
+    <div class="section-eyebrow">Ranking paleontológico</div>
+    <div class="section-title">Hall da Fama</div>
+    <div class="inline-form">
+      <div class="field">
+        <label>Top N dinos</label>
+        <input type="number" id="top-n" value="5" min="1" max="20" style="width:100px"/>
+      </div>
+      <button class="btn btn-rust" onclick="fetchTopFama()">
+        <span class="spinner" id="sp-top" style="display:none"></span>
+        Ver Ranking
+      </button>
+    </div>
+    <div id="top-container">
+      <div class="empty-state">
+        <div class="empty-icon">🏆</div>
+        <div class="empty-text">Os mais famosos aguardam…</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ALEATÓRIOS ── -->
+  <section class="panel" id="panel-random">
+    <div class="section-eyebrow">Sorteio fóssil</div>
+    <div class="section-title">Dinos Aleatórios</div>
+    <div class="inline-form">
+      <div class="field">
+        <label>Quantidade</label>
+        <input type="number" id="rand-n" value="3" min="1" max="20" style="width:100px"/>
+      </div>
+      <button class="btn btn-gold" onclick="fetchRandom()">
+        <span class="spinner" id="sp-rand" style="display:none"></span>
+        🎲 Sortear
+      </button>
+    </div>
+    <div id="random-container">
+      <div class="empty-state">
+        <div class="empty-icon">🎲</div>
+        <div class="empty-text">Role os dados jurássicos…</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── NOVO DINO ── -->
+  <section class="panel" id="panel-novo">
+    <div class="section-eyebrow">Registro paleontológico</div>
+    <div class="section-title">Cadastrar Dinossauro</div>
+    <div class="form-card">
+      <div class="form-grid">
+        <div class="field full">
+          <label>Nome</label>
+          <input type="text" id="c-nome" placeholder="ex: Velociraptor"/>
+        </div>
+        <div class="field full">
+          <label>Tipo</label>
+          <select id="c-tipo">
+            <option value="">Selecione o tipo…</option>
+            <option value="Carnívoro">🥩 Carnívoro</option>
+            <option value="Herbívoro">🌿 Herbívoro</option>
+            <option value="Onívoro">🍖 Onívoro</option>
+            <option value="Aquático">🌊 Aquático</option>
+            <option value="Voador">🦅 Voador</option>
+          </select>
+        </div>
+        <div class="field"><label>Altura (m)</label><input type="number" id="c-altura" placeholder="5.0" step="0.1"/></div>
+        <div class="field"><label>Comprimento (m)</label><input type="number" id="c-comprimento" placeholder="12.0" step="0.1"/></div>
+        <div class="field"><label>Peso (kg)</label><input type="number" id="c-peso" placeholder="8000"/></div>
+        <div class="field"><label>Velocidade</label><input type="number" id="c-velocidade" placeholder="50"/></div>
+        <div class="field"><label>Agilidade</label><input type="number" id="c-agilidade" placeholder="40"/></div>
+        <div class="field"><label>Longevidade</label><input type="number" id="c-longevidade" placeholder="30"/></div>
+        <div class="field"><label>Número Mágico ✨</label><input type="number" id="c-magico" placeholder="99"/></div>
+        <div class="field"><label>Fama 🌟</label><input type="number" id="c-fama" placeholder="85"/></div>
+        <div class="field full"><label>Imagem (URL)</label><input type="text" id="c-imagem" placeholder="https://…"/></div>
+      </div>
+      <button class="btn btn-primary" onclick="createDino()">
+        <span class="spinner" id="sp-create" style="display:none"></span>
+        🦕 Cadastrar Dino
+      </button>
+    </div>
+  </section>
+
+  <!-- ── ADMIN ── -->
+  <section class="panel" id="panel-admin">
+    <div class="section-eyebrow">Gerenciamento</div>
+    <div class="section-title">Administração</div>
+
+    <!-- buscar por ID -->
+    <div style="margin-bottom:40px">
+      <div class="section-eyebrow" style="margin-bottom:4px">Buscar por ID</div>
+      <div class="inline-form">
+        <div class="field">
+          <label>ID</label>
+          <input type="number" id="single-id" placeholder="1" style="width:120px"/>
+        </div>
+        <button class="btn btn-primary" onclick="fetchSingle()">Buscar</button>
+      </div>
+      <div id="single-result"></div>
+    </div>
+
+    <hr style="border:none;border-top:1px solid var(--border);margin-bottom:36px"/>
+
+    <!-- deletar -->
+    <div style="margin-bottom:40px">
+      <div class="section-eyebrow" style="margin-bottom:4px">Deletar Dino</div>
+      <div class="inline-form">
+        <div class="field">
+          <label>ID</label>
+          <input type="number" id="del-id" placeholder="1" style="width:120px"/>
+        </div>
+        <button class="btn btn-danger" onclick="deleteDino()">
+          <span class="spinner" id="sp-del" style="display:none"></span>
+          💀 Deletar
+        </button>
+      </div>
+      <div id="del-result"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ══════════════════ EDIT MODAL ══════════════════ -->
+<div class="modal-overlay" id="edit-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">✏️ Editar Dinossauro</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="form-grid">
+      <input type="hidden" id="e-id"/>
+      <div class="field full"><label>Nome</label><input type="text" id="e-nome"/></div>
+      <div class="field full">
+        <label>Tipo</label>
+        <select id="e-tipo">
+          <option value="">Selecione…</option>
+          <option value="Carnívoro">🥩 Carnívoro</option>
+          <option value="Herbívoro">🌿 Herbívoro</option>
+          <option value="Onívoro">🍖 Onívoro</option>
+          <option value="Aquático">🌊 Aquático</option>
+          <option value="Voador">🦅 Voador</option>
+        </select>
+      </div>
+      <div class="field"><label>Altura</label><input type="number" id="e-altura" step="0.1"/></div>
+      <div class="field"><label>Comprimento</label><input type="number" id="e-comprimento" step="0.1"/></div>
+      <div class="field"><label>Peso</label><input type="number" id="e-peso"/></div>
+      <div class="field"><label>Velocidade</label><input type="number" id="e-velocidade"/></div>
+      <div class="field"><label>Agilidade</label><input type="number" id="e-agilidade"/></div>
+      <div class="field"><label>Longevidade</label><input type="number" id="e-longevidade"/></div>
+      <div class="field"><label>Nº Mágico</label><input type="number" id="e-magico"/></div>
+      <div class="field"><label>Fama</label><input type="number" id="e-fama"/></div>
+      <div class="field full"><label>Imagem</label><input type="text" id="e-imagem"/></div>
+    </div>
+    <div style="display:flex;gap:12px;margin-top:4px">
+      <button class="btn btn-gold" onclick="saveEdit()">
+        <span class="spinner" id="sp-edit" style="display:none"></span>
+        Salvar Alterações
+      </button>
+      <button class="btn btn-ghost" onclick="closeModal()">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ TOAST ══════════════════ -->
+<div id="toast"></div>
+
+<!-- ══════════════════ SCRIPTS ══════════════════ -->
+<script>
+const API = 'http://localhost:3000';
+
+// ── GAME STATE ──
+const game = { playerScore: 0, cpuScore: 0, allDinos: [], playerDino: null, cpuDino: null };
+
+// ── TABS ──
+document.querySelectorAll('.tab').forEach(t => {
+  t.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+    document.getElementById('panel-' + t.dataset.tab).classList.add('active');
+  });
+});
+
+// ── TOAST ──
+let toastTimer;
+function toast(msg, type = 'success') {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = `show ${type}`;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.className = '', 3200);
+}
+
+// ── SPINNER ──
+function spin(id, on) {
+  const s = document.getElementById(id);
+  if (s) s.style.display = on ? 'inline-block' : 'none';
+}
+
+// ── STAT CONFIG ──
+const STATS = [
+  { key: 'altura',        label: 'Altura',       emoji: '📏', max: 20  },
+  { key: 'comprimento',   label: 'Comprimento',  emoji: '↔️', max: 40  },
+  { key: 'peso',          label: 'Peso',         emoji: '⚖️', max: 100000 },
+  { key: 'velocidade',    label: 'Velocidade',   emoji: '⚡', max: 100 },
+  { key: 'agilidade',     label: 'Agilidade',    emoji: '🌀', max: 100 },
+  { key: 'longevidade',   label: 'Longevidade',  emoji: '⏳', max: 100 },
+];
+
+const TIPO_EMOJI = { 'Carnívoro':'🥩','Herbívoro':'🌿','Onívoro':'🍖','Aquático':'🌊','Voador':'🦅' };
+
+// ── BUILD CARD ──
+function buildCard(dino, delay = 0, rank = null) {
+  const wrap = document.createElement('div');
+  wrap.className = 'dino-card';
+  wrap.style.animationDelay = delay + 'ms';
+
+  let statsHTML = '';
+  STATS.forEach(s => {
+    const val = dino[s.key] ?? 0;
+    const pct = Math.min(100, (val / s.max) * 100);
+    const barColor = s.key === 'velocidade' ? 'var(--gold)' :
+                     s.key === 'agilidade'  ? 'var(--cyan)' :
+                     s.key === 'peso'       ? 'var(--rust)' : 'var(--aqua)';
+    statsHTML += `
+      <div class="stat-row">
+        <div class="stat-name"><span>${s.emoji}</span>${s.label}</div>
+        <div class="stat-bar-wrap"><div class="stat-bar" style="width:0%;background:${barColor}" data-pct="${pct}"></div></div>
+        <div class="stat-val">${val}</div>
+      </div>`;
+  });
+
+  const famaVal = dino.fama ?? 0;
+  const famaPct = Math.min(100, famaVal);
+  const tipoEmoji = TIPO_EMOJI[dino.tipo] || '🦕';
+  const rankBadge = rank != null ? `<div class="top-rank-badge">#${rank}</div>` : '';
+
+  wrap.innerHTML = `
+    ${rankBadge}
+    <div class="card-header">
+      <div class="card-tipo">${tipoEmoji} ${dino.tipo || 'Desconhecido'}</div>
+      <div class="card-name">${dino.nome}</div>
+      <div class="card-id-badge">ID ${dino.id}</div>
+      <div class="card-fossil-bg">🦕</div>
+    </div>
+    <div class="card-stats">${statsHTML}
+      <div class="magic-number-row">
+        <div class="magic-label">✨ Número Mágico</div>
+        <div class="magic-val">${dino.numero_magico ?? '—'}</div>
+      </div>
+    </div>
+    <div class="fama-bar-wrap">
+      <div class="fama-label">Fama</div>
+      <div class="fama-bar-track">
+        <div class="fama-bar-fill" style="width:0%" data-pct="${famaPct}"></div>
+      </div>
+      <div class="fama-val">${famaVal}</div>
+    </div>
+    <div class="card-actions">
+      <button class="card-action-btn edit" onclick='openEdit(${JSON.stringify(dino)})'>✏️ Editar</button>
+      <button class="card-action-btn del"  onclick="deleteDinoId(${dino.id})">🗑 Deletar</button>
+    </div>`;
+
+  // animate bars after render
+  requestAnimationFrame(() => {
+    setTimeout(() => {
+      wrap.querySelectorAll('.stat-bar').forEach(b => b.style.width = b.dataset.pct + '%');
+      wrap.querySelectorAll('.fama-bar-fill').forEach(b => b.style.width = b.dataset.pct + '%');
+    }, delay + 100);
+  });
+
+  return wrap;
+}
+
+function renderCards(dinos, containerId, withRank = false) {
+  const c = document.getElementById(containerId);
+  c.innerHTML = '';
+  if (!dinos.length) {
+    c.innerHTML = '<div class="empty-state"><div class="empty-icon">🦴</div><div class="empty-text">Nenhum dino encontrado</div></div>';
+    return;
+  }
+  const grid = document.createElement('div');
+  grid.className = 'cards-grid';
+  dinos.forEach((d, i) => grid.appendChild(buildCard(d, i * 70, withRank ? i + 1 : null)));
+  c.appendChild(grid);
+}
+
+// ── FETCH ALL ──
+async function fetchAll() {
+  spin('sp-all', true);
+  try {
+    const res = await fetch(`${API}/dinos`);
+    if (!res.ok) throw new Error(res.status);
+    const data = await res.json();
+    game.allDinos = data;
+    renderCards(data, 'catalog-container');
+    const badge = document.getElementById('count-badge');
+    badge.style.display = 'inline-block';
+    badge.textContent = `${data.length} dinossauro${data.length !== 1 ? 's' : ''}`;
+    toast(`✅ ${data.length} dinos carregados`);
+  } catch(e) { toast('❌ Erro ao conectar: ' + e.message, 'error'); }
+  finally { spin('sp-all', false); }
+}
+
+// ── FETCH SINGLE ──
+async function fetchSingle() {
+  const id = document.getElementById('single-id').value.trim();
+  if (!id) { toast('Informe um ID', 'error'); return; }
+  try {
+    const res = await fetch(`${API}/dinos/${id}`);
+    if (res.status === 404) { toast('Dino não encontrado', 'error'); document.getElementById('single-result').innerHTML=''; return; }
+    if (!res.ok) throw new Error(res.status);
+    const d = await res.json();
+    const wrap = document.getElementById('single-result');
+    wrap.innerHTML = '';
+    const card = buildCard(d);
+    card.classList.add('result-big-card');
+    wrap.appendChild(card);
+    toast(`🦕 ${d.nome} encontrado!`, 'info');
+  } catch(e) { toast('❌ ' + e.message, 'error'); }
+}
+
+// ── FETCH RANDOM ──
+async function fetchRandom() {
+  const n = document.getElementById('rand-n').value || 3;
+  spin('sp-rand', true);
+  try {
+    const res = await fetch(`${API}/dinos/random/${n}`);
+    if (!res.ok) throw new Error(res.status);
+    const data = await res.json();
+    renderCards(data, 'random-container');
+    toast(`🎲 ${data.length} dinos sorteados!`, 'info');
+  } catch(e) { toast('❌ ' + e.message, 'error'); }
+  finally { spin('sp-rand', false); }
+}
+
+// ── FETCH TOP FAMA ──
+async function fetchTopFama() {
+  const n = document.getElementById('top-n').value || 5;
+  spin('sp-top', true);
+  try {
+    const res = await fetch(`${API}/dinos/top/fama/${n}`);
+    if (!res.ok) throw new Error(res.status);
+    const data = await res.json();
+    renderCards(data, 'top-container', true);
+    toast(`🏆 Top ${data.length} carregado!`, 'info');
+  } catch(e) { toast('❌ ' + e.message, 'error'); }
+  finally { spin('sp-top', false); }
+}
+
+// ── CREATE DINO ──
+async function createDino() {
+  const body = {
+    nome: document.getElementById('c-nome').value,
+    tipo: document.getElementById('c-tipo').value,
+    altura: +document.getElementById('c-altura').value,
+    comprimento: +document.getElementById('c-comprimento').value,
+    peso: +document.getElementById('c-peso').value,
+    velocidade: +document.getElementById('c-velocidade').value,
+    agilidade: +document.getElementById('c-agilidade').value,
+    longevidade: +document.getElementById('c-longevidade').value,
+    numero_magico: +document.getElementById('c-magico').value,
+    fama: +document.getElementById('c-fama').value,
+    imagem: document.getElementById('c-imagem').value,
+  };
+  if (!body.nome) { toast('Informe o nome!', 'error'); return; }
+  spin('sp-create', true);
+  try {
+    const res = await fetch(`${API}/dino`, {
+      method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(body)
+    });
+    if (!res.ok) throw new Error(res.status);
+    const d = await res.json();
+    toast(`🦕 ${d.nome} cadastrado com sucesso!`);
+    ['c-nome','c-tipo','c-altura','c-comprimento','c-peso','c-velocidade','c-agilidade','c-longevidade','c-magico','c-fama','c-imagem']
+      .forEach(id => { const el = document.getElementById(id); if(el) el.value = ''; });
+  } catch(e) { toast('❌ ' + e.message, 'error'); }
+  finally { spin('sp-create', false); }
+}
+
+// ── DELETE ──
+async function deleteDino() {
+  const id = document.getElementById('del-id').value.trim();
+  if (!id) { toast('Informe um ID', 'error'); return; }
+  if (!confirm(`Tem certeza que quer deletar o dino ID ${id}?`)) return;
+  await deleteDinoId(id);
+}
+
+async function deleteDinoId(id) {
+  spin('sp-del', true);
+  try {
+    const res = await fetch(`${API}/dino/${id}`, { method: 'DELETE' });
+    if (res.status === 404) { toast('Dino não encontrado', 'error'); return; }
+    if (!res.ok) throw new Error(res.status);
+    toast(`💀 Dino ID ${id} deletado`);
+    // Remove card from DOM if visible
+    document.querySelectorAll('.dino-card').forEach(c => {
+      if (c.querySelector(`.card-id-badge`)?.textContent === `ID ${id}`) {
+        c.style.transition = 'all .3s ease';
+        c.style.opacity = '0'; c.style.transform = 'scale(0.8)';
+        setTimeout(() => c.remove(), 350);
+      }
+    });
+  } catch(e) { toast('❌ ' + e.message, 'error'); }
+  finally { spin('sp-del', false); }
+}
+
+// ── EDIT MODAL ──
+function openEdit(dino) {
+  document.getElementById('e-id').value          = dino.id;
+  document.getElementById('e-nome').value        = dino.nome;
+  document.getElementById('e-tipo').value        = dino.tipo || '';
+  document.getElementById('e-altura').value      = dino.altura;
+  document.getElementById('e-comprimento').value = dino.comprimento;
+  document.getElementById('e-peso').value        = dino.peso;
+  document.getElementById('e-velocidade').value  = dino.velocidade;
+  document.getElementById('e-agilidade').value   = dino.agilidade;
+  document.getElementById('e-longevidade').value = dino.longevidade;
+  document.getElementById('e-magico').value      = dino.numero_magico;
+  document.getElementById('e-fama').value        = dino.fama;
+  document.getElementById('e-imagem').value      = dino.imagem || '';
+  document.getElementById('edit-modal').classList.add('open');
+}
+function closeModal() { document.getElementById('edit-modal').classList.remove('open'); }
+document.getElementById('edit-modal').addEventListener('click', e => { if (e.target === e.currentTarget) closeModal(); });
+
+async function saveEdit() {
+  const id = document.getElementById('e-id').value;
+  const body = {
+    nome: document.getElementById('e-nome').value,
+    tipo: document.getElementById('e-tipo').value,
+    altura: +document.getElementById('e-altura').value,
+    comprimento: +document.getElementById('e-comprimento').value,
+    peso: +document.getElementById('e-peso').value,
+    velocidade: +document.getElementById('e-velocidade').value,
+    agilidade: +document.getElementById('e-agilidade').value,
+    longevidade: +document.getElementById('e-longevidade').value,
+    numero_magico: +document.getElementById('e-magico').value,
+    fama: +document.getElementById('e-fama').value,
+    imagem: document.getElementById('e-imagem').value,
+  };
+  spin('sp-edit', true);
+  try {
+    const res = await fetch(`${API}/dino/${id}`, {
+      method: 'PUT', headers: {'Content-Type':'application/json'}, body: JSON.stringify(body)
+    });
+    if (!res.ok) throw new Error(res.status);
+    toast(`✅ ${body.nome} atualizado!`);
+    closeModal();
+    // Refresh catalog if loaded
+    if (game.allDinos.length) fetchAll();
+  } catch(e) { toast('❌ ' + e.message, 'error'); }
+  finally { spin('sp-edit', false); }
+}
+
+// ═══════════════════════════════════════════════════
+// GAME MODE
+// ═══════════════════════════════════════════════════
+async function startGame() {
+  // load dinos if not yet loaded
+  if (!game.allDinos.length) {
+    try {
+      const res = await fetch(`${API}/dinos`);
+      game.allDinos = await res.json();
+    } catch(e) { toast('❌ Conecte a API primeiro!', 'error'); return; }
+  }
+  if (game.allDinos.length < 2) { toast('Precisa de pelo menos 2 dinos!', 'error'); return; }
+  game.playerScore = 0; game.cpuScore = 0;
+  updateScoreboard();
+  document.getElementById('game-setup').style.display = 'none';
+  const arena = document.getElementById('game-arena');
+  arena.classList.add('visible');
+  nextRound();
+}
+
+function pickRandom(arr) {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
+function nextRound() {
+  document.getElementById('btn-next-round').style.display = 'none';
+  document.getElementById('battle-result-area').innerHTML = '';
+  document.getElementById('choose-stat').style.display = 'block';
+
+  game.playerDino = pickRandom(game.allDinos);
+  game.cpuDino    = pickRandom(game.allDinos);
+
+  // avoid same card
+  while (game.allDinos.length > 1 && game.cpuDino.id === game.playerDino.id) {
+    game.cpuDino = pickRandom(game.allDinos);
+  }
+
+  renderBattleCard('player-card-slot', game.playerDino, false);
+  renderBattleCard('cpu-card-slot', game.cpuDino, true);
+
+  // build stat buttons
+  const btns = document.getElementById('stat-buttons');
+  btns.innerHTML = '';
+  STATS.forEach(s => {
+    const b = document.createElement('button');
+    b.className = 'stat-pick-btn';
+    b.textContent = `${s.emoji} ${s.label}`;
+    b.onclick = () => battle(s.key, s.label);
+    btns.appendChild(b);
+  });
+  // magic number
+  const mb = document.createElement('button');
+  mb.className = 'stat-pick-btn';
+  mb.textContent = '✨ Nº Mágico';
+  mb.onclick = () => battle('numero_magico', 'Número Mágico');
+  btns.appendChild(mb);
+}
+
+function buildCardInnerHTML(dino) {
+  const tipoEmoji = TIPO_EMOJI[dino.tipo] || '🦕';
+  return `
+    <div style="font-family:'Cinzel',serif;font-size:9px;letter-spacing:.2em;color:var(--cyan);margin-bottom:4px">${tipoEmoji} ${dino.tipo || '?'}</div>
+    <div style="font-family:'Cinzel Decorative',serif;font-size:18px;color:var(--cream);margin-bottom:12px">${dino.nome}</div>
+    ${STATS.map(s => `
+      <div style="display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px solid rgba(148,210,189,.05)">
+        <span style="font-size:11px;color:var(--muted)">${s.emoji} ${s.label}</span>
+        <span style="font-family:'Cinzel',serif;font-size:12px;color:var(--cream)">${dino[s.key] ?? 0}</span>
+      </div>`).join('')}
+    <div style="margin-top:10px;padding:8px;background:rgba(238,155,0,.08);border:1px solid rgba(238,155,0,.15);border-radius:8px;display:flex;justify-content:space-between;align-items:center">
+      <span style="font-family:'Cinzel',serif;font-size:9px;color:var(--gold)">✨ NÚM. MÁGICO</span>
+      <span style="font-family:'Cinzel Decorative',serif;font-size:20px;background:linear-gradient(90deg,var(--gold),var(--caramel));-webkit-background-clip:text;-webkit-text-fill-color:transparent">${dino.numero_magico ?? '?'}</span>
+    </div>`;
+}
+
+function renderBattleCard(slotId, dino, isCpu) {
+  const slot = document.getElementById(slotId);
+  slot.innerHTML = '';
+
+  if (!isCpu) {
+    // Player card — shown normally
+    const mini = document.createElement('div');
+    mini.style.cssText = `background:var(--card-bg);border:1px solid var(--border);border-radius:12px;padding:16px;animation:cardReveal .4s ease both;`;
+    mini.innerHTML = buildCardInnerHTML(dino);
+    slot.appendChild(mini);
+  } else {
+    // CPU card — flip container
+    const flipWrap = document.createElement('div');
+    flipWrap.id = 'cpu-flip-wrap';
+    flipWrap.style.cssText = `perspective:800px;`;
+
+    const flipInner = document.createElement('div');
+    flipInner.id = 'cpu-flip-inner';
+    flipInner.style.cssText = `
+      position:relative; transform-style:preserve-3d;
+      transition:transform .7s cubic-bezier(.4,0,.2,1);
+      animation:cardReveal .4s ease both;
+    `;
+
+    // FRONT = card back (face-down design)
+    const front = document.createElement('div');
+    front.style.cssText = `
+      backface-visibility:hidden; -webkit-backface-visibility:hidden;
+      background: linear-gradient(135deg, var(--teal) 0%, var(--ink) 60%, var(--rust) 100%);
+      border:1px solid rgba(148,210,189,.25); border-radius:12px; padding:16px;
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      min-height:260px; gap:12px;
+    `;
+    front.innerHTML = `
+      <div style="font-size:56px;opacity:.35;animation:float 3s ease-in-out infinite">🦕</div>
+      <div style="font-family:'Cinzel Decorative',serif;font-size:13px;color:var(--aqua);opacity:.5;letter-spacing:.2em;text-align:center">CARTA<br>OCULTA</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;opacity:.12;margin-top:4px">
+        ${'<div style="width:14px;height:14px;border:1px solid var(--aqua);border-radius:2px"></div>'.repeat(16)}
+      </div>`;
+
+    // BACK = actual card (revealed after flip)
+    const back = document.createElement('div');
+    back.style.cssText = `
+      backface-visibility:hidden; -webkit-backface-visibility:hidden;
+      transform:rotateY(180deg);
+      background:var(--card-bg); border:1px solid var(--border); border-radius:12px; padding:16px;
+      position:absolute; inset:0;
+    `;
+    back.innerHTML = buildCardInnerHTML(dino);
+
+    flipInner.appendChild(front);
+    flipInner.appendChild(back);
+    flipWrap.appendChild(flipInner);
+    slot.appendChild(flipWrap);
+  }
+}
+
+function battle(statKey, statLabel) {
+  document.getElementById('choose-stat').style.display = 'none';
+  const pVal = game.playerDino[statKey] ?? 0;
+  const cVal = game.cpuDino[statKey] ?? 0;
+
+  // flip CPU card reveal
+  const flipInner = document.getElementById('cpu-flip-inner');
+  if (flipInner) flipInner.style.transform = 'rotateY(180deg)';
+
+  let resultHTML = '';
+  if (pVal > cVal) {
+    game.playerScore++;
+    resultHTML = `<div class="battle-result win">🏆 Você venceu! ${statLabel}: ${pVal} vs ${cVal}</div>`;
+    toast(`⚔️ Vitória! ${statLabel}: ${pVal} > ${cVal}`);
+  } else if (pVal < cVal) {
+    game.cpuScore++;
+    resultHTML = `<div class="battle-result lose">💀 CPU venceu! ${statLabel}: ${pVal} vs ${cVal}</div>`;
+    toast(`😤 CPU ganhou: ${pVal} < ${cVal}`, 'error');
+  } else {
+    resultHTML = `<div class="battle-result draw">🤝 Empate! ${statLabel}: ${pVal} = ${cVal}</div>`;
+    toast(`🤝 Empate em ${statLabel}!`, 'info');
+  }
+
+  document.getElementById('battle-result-area').innerHTML = resultHTML;
+  updateScoreboard();
+  document.getElementById('btn-next-round').style.display = 'inline-block';
+}
+
+function updateScoreboard() {
+  document.getElementById('score-player').textContent = game.playerScore;
+  document.getElementById('score-cpu').textContent    = game.cpuScore;
+}
+
+function resetGame() {
+  game.playerScore = 0; game.cpuScore = 0;
+  document.getElementById('game-setup').style.display = 'block';
+  document.getElementById('game-arena').classList.remove('visible');
+  document.getElementById('player-card-slot').innerHTML = '';
+  document.getElementById('cpu-card-slot').innerHTML    = '';
+  document.getElementById('battle-result-area').innerHTML = '';
+}
+</script>
+</body>
+</html>
